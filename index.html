@@ -391,6 +391,10 @@
       <span class="form-toggle-icon" id="form-icon">▼</span>
     </button>
     <div class="form-body" id="form-body">
+      <div id="lock-msg" style="display:flex;align-items:center;gap:10px;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:7px;font-size:0.82rem;margin-bottom:16px;">
+        <span>🔒 Faça login para adicionar, editar ou excluir registros.</span>
+        <button onclick="openLogin()" style="margin-left:auto;padding:5px 12px;background:#0f172a;color:white;border:none;border-radius:5px;font-size:0.78rem;cursor:pointer;">Entrar</button>
+      </div>
       <div class="msg-success" id="msg-ok">Registro salvo com sucesso.</div>
       <div class="form-row">
         <div class="form-field">
@@ -847,8 +851,13 @@ function updateAuthUI() {
   document.getElementById('btn-login').style.display = loggedIn ? 'none' : 'inline-block';
   document.getElementById('user-area').style.display = loggedIn ? 'flex' : 'none';
   document.getElementById('user-email').textContent = currentUser ? currentUser.email : '';
-  const formSection = document.querySelector('.form-section');
-  if (formSection) formSection.style.display = loggedIn ? 'block' : 'none';
+
+  // Form stays visible; inputs disabled when not logged in
+  const inputs = document.querySelectorAll('#form-body input, #form-body .btn-primary');
+  inputs.forEach(el => { el.disabled = !loggedIn; });
+
+  const lockMsg = document.getElementById('lock-msg');
+  if (lockMsg) lockMsg.style.display = loggedIn ? 'none' : 'flex';
 }
 
 // ─── INIT ──────────────────────────────────────────────────────────────────
