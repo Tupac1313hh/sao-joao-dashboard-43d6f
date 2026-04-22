@@ -853,6 +853,10 @@ function updateAuthUI() {
 
 // ─── INIT ──────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', async () => {
+  // Força filtro padrão para 25/03 (evita browser autofill restaurar valor antigo)
+  document.getElementById('inp-start').value = '2025-03-25';
+  startMMDD = '03-25';
+
   const { data: { session } } = await sb.auth.getSession();
   currentUser = session?.user || null;
   updateAuthUI();
